@@ -14,9 +14,9 @@
 - [x] 🅰️ `git init`, publish to GitHub (`pranav24oct/DocVault`)
 - [x] 🤝 Team plan, CODEOWNERS, PR / issue templates
 - [ ] 🅰️ Add friend as collaborator, protect `main`, create labels and project board · *GitHub settings*
-- [ ] 🅰️ npm workspaces root, `tsconfig.base.json`, ESLint + Prettier, `.editorconfig` · `chore/workspace-setup`
-- [ ] 🅰️ `.env.example` + `docker-compose.yml` (Postgres, Redis, MinIO, Mailpit, Ollama) · `chore/docker-compose`
-- [ ] 🅰️ CI: GitHub Actions lint + typecheck job · `ci/lint-typecheck`
+- [x] 🅰️ npm workspaces root, `tsconfig.base.json`, ESLint + Prettier, `.editorconfig` · `chore/workspace-setup`
+- [x] 🅰️ `.env.example` + `docker-compose.yml` (Postgres, Redis, MinIO, Mailpit, Ollama) · `chore/docker-compose`
+- [x] 🅰️ CI: GitHub Actions lint + typecheck job · `ci/lint-typecheck`
 - [ ] 🅱️ Clone, follow `11-local-setup.md`, fix or report unclear steps · `docs/setup-feedback`
 - [ ] 🅱️ Accept the collaborator invite, install the recommended VS Code extensions
 - **✅ Sync point:** both run `npm install` + `docker compose up -d` successfully

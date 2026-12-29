@@ -66,3 +66,26 @@ Phase 0: initialise git, set up the npm workspace, TypeScript/ESLint config, `.e
 
 ### Next session
 Step 0 (Track A): npm workspaces root, TypeScript/ESLint/Prettier config, `.env.example`, `docker-compose.yml`, CI lint job.
+
+---
+
+## Session 3: 2026-12-29 · Step 0 workspace, Docker Compose & CI
+
+### What we did (branch: `chore/workspace-setup`)
+1. **npm workspaces root (`package.json`)** managing `apps/*` and `packages/*`, with shared scripts (`dev`, `build`, `lint`, `typecheck`, `test`, `format:check`, `docker:up`, `docker:lite`).
+2. **Code quality configs:** `tsconfig.base.json` (strict TypeScript), `eslint.config.mjs` (ESLint 9 flat config), `.prettierrc`, `.prettierignore`, and `.editorconfig`.
+3. **Environment & local infra:** `.env.example` (every variable documented, no real secrets), `docker-compose.yml` (PostgreSQL 16, Redis 7, MinIO + auto-bucket init, Mailpit, Ollama), and `docker-compose.lite.yml` (skips Ollama for low-RAM machines).
+4. **GitHub Actions CI (`.github/workflows/ci.yml`):** automatically runs `npm ci`, Prettier check, ESLint, and TypeScript typecheck on every push/PR to `main`.
+
+### Why we did it this way
+- **Workspaces:** lets Track A (`apps/api`) and Track B (`apps/web`) share `packages/shared` without publishing packages to npm or copying types around.
+- **Healthchecks + `minio-init`:** `minio-init` waits until MinIO is healthy and automatically creates the `docvault-documents` bucket, so nobody has to create it by hand in the UI.
+- **Lite compose override:** using a Compose `profiles: ['full-ai']` override avoids duplicating the entire `docker-compose.yml` for low-RAM users.
+- **CI from Day 1:** even before app code exists, every PR is checked for formatting, linting, and type errors automatically.
+
+### Interview talking points
+- *"How do you keep local development consistent across machines?"* → Docker Compose with pinned major versions, healthchecks, an automatic MinIO bucket init container, `.editorconfig`, `.gitattributes`, and a single `.env.example`.
+- *"How do you support contributors with weaker laptops?"* → A `docker-compose.lite.yml` override using Docker Compose profiles to turn off Ollama.
+
+### Next session
+Finish GitHub repo settings (collaborator + ruleset), merge this PR to `main`, then start **Step 1 (Track A)**: NestJS scaffold (`apps/api`), Prisma schema + first migration, and `packages/shared` contract.

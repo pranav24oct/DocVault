@@ -1,0 +1,7 @@
+# Lite mode override for low-RAM machines (~8 GB RAM).
+# Disables Ollama so you can run with AI_PROVIDER=rules and OCR_ENGINE=tesseract.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.lite.yml up -d
+
+services:
+  ollama:
+    profiles: ['full-ai']
