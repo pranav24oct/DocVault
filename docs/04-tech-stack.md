@@ -5,7 +5,7 @@
 ## Runtime versions
 | Tool | Version | Notes |
 |---|---|---|
-| Node.js | **24 LTS** (22 LTS also fine) | Avoid pre-release versions (alpha / RC) |
+| Node.js | **26 LTS** (24 LTS also fine) | Avoid pre-release versions (alpha / RC) |
 | npm | 10+ | Uses npm **workspaces** for the monorepo |
 | Python | **3.12** (inside Docker) | PaddleOCR doesn't support the newest Python versions yet, so the OCR service always runs in Docker |
 | Docker Desktop | 4.x with WSL2 | Limit WSL memory to 4–6 GB (see setup doc) |

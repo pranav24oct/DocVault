@@ -6,7 +6,7 @@
 | Tool | Version | Check |
 |---|---|---|
 | Git | any recent | `git --version` |
-| Node.js | **24 LTS** (or 22 LTS) | `node -v` |
+| Node.js | **26 LTS** (or 24 LTS) | `node -v` |
 | Docker Desktop | 4.x | `docker --version` |
 | RAM | 16 GB recommended (8 GB with Lite mode) | |
 
