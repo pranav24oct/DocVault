@@ -37,3 +37,32 @@
 
 ### Next session
 Phase 0: initialise git, set up the npm workspace, TypeScript/ESLint config, `.env.example` and `docker-compose.yml`.
+
+---
+
+## Session 2: 2026-12-29 · Environment setup and team plan
+
+### What we did
+1. **Fixed the dev environment:** replaced Node v27 *alpha* with **Node 26 LTS**, enabled Windows **Virtual Machine Platform + WSL2** for Docker, and limited Docker to 6 GB RAM using `.wslconfig`.
+2. **Published the repo** to GitHub: `pranav24oct/DocVault`.
+3. **Divided the work between two developers** (`docs/13-team-plan.md`):
+   - 🅰️ Track A (Pranav): backend, security, infrastructure
+   - 🅱️ Track B (Friend): frontend, OCR service, UX
+4. Rebuilt the roadmap into **steps**, each with A and B tasks plus a **sync point**.
+5. Added `CODEOWNERS`, a PR template, issue templates and `.gitattributes`.
+
+### Why we did it this way
+- **LTS vs alpha:** libraries are tested against LTS (Long-Term Support) versions. Alpha builds can break packages in confusing ways.
+- **WSL2:** Docker containers are Linux programs. On Windows they run in a lightweight Linux VM (WSL2), which needs Virtual Machine Platform.
+- **Dividing by folder ownership** avoids merge conflicts and makes responsibility clear. This is how real teams split work (e.g. a "frontend team" and a "backend team").
+- **Contract first:** both tracks agree on the API shape (`packages/shared` + `06-api-spec.md`) before building, so the frontend can build against mock data while the backend is still in progress.
+- **Pull Requests + reviews:** every change is reviewed by the other person, which catches bugs and teaches both of you each other's part.
+- **CODEOWNERS** automatically requests the right reviewer.
+- **`.gitattributes` (`eol=lf`)** stops Windows (CRLF) and Mac/Linux (LF) line endings from showing up as fake changes in every file.
+
+### Interview talking points
+- *"How did you collaborate?"* → Feature branches, PRs with required reviews, CODEOWNERS, a protected main branch, a contract-first API, and a project board.
+- *"How did you avoid conflicts?"* → Clear folder ownership plus a shared contract package; hotspot files (lockfile, schema) were announced before being edited.
+
+### Next session
+Step 0 (Track A): npm workspaces root, TypeScript/ESLint/Prettier config, `.env.example`, `docker-compose.yml`, CI lint job.

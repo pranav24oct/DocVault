@@ -1,0 +1,21 @@
+# CODEOWNERS: the owner is auto-requested as a reviewer on PRs that touch these paths.
+# See docs/13-team-plan.md. Replace @FRIEND_GITHUB_USERNAME with your friend's GitHub username.
+
+# Default: both review
+*                         @pranav24oct @FRIEND_GITHUB_USERNAME
+
+# Track A: Backend, Security & Infra (Pranav)
+/apps/api/                @pranav24oct
+/docker-compose*.yml      @pranav24oct
+/.env.example             @pranav24oct
+/package.json             @pranav24oct
+/.github/workflows/       @pranav24oct
+
+# Track B: Frontend, OCR & UX (Friend)
+/apps/web/                @FRIEND_GITHUB_USERNAME
+/services/ocr/            @FRIEND_GITHUB_USERNAME
+/e2e/                     @FRIEND_GITHUB_USERNAME
+
+# Shared contract: needs BOTH
+/packages/shared/         @pranav24oct @FRIEND_GITHUB_USERNAME
+/docs/                    @pranav24oct @FRIEND_GITHUB_USERNAME

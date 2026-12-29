@@ -50,7 +50,7 @@ flowchart LR
 ## 🚀 Quick start
 > Work in progress. See [docs/11-local-setup.md](docs/11-local-setup.md).
 ```bash
-git clone https://github.com/<your-username>/docvault.git && cd docvault
+git clone https://github.com/pranav24oct/DocVault.git && cd DocVault
 cp .env.example .env
 docker compose up -d
 npm install && npm run db:migrate && npm run dev

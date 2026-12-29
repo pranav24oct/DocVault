@@ -14,6 +14,7 @@
 | 10 | [Conventions](10-conventions.md) | Code style, structure, git workflow |
 | 11 | [Local Setup](11-local-setup.md) | How to run DocVault |
 | 12 | [Decisions](12-decisions.md) | Architecture decision records |
+| 13 | [Team Plan](13-team-plan.md) | Track ownership, step plan, git workflow |
 | – | [Learning Log](learning-log.md) | What was built and why, session by session |
 
 AI agents: start with [`../AGENTS.md`](../AGENTS.md).
