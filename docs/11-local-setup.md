@@ -20,8 +20,8 @@
 
 ## 1. Clone and install
 ```bash
-git clone https://github.com/<your-username>/docvault.git
-cd docvault
+git clone https://github.com/pranav24oct/DocVault.git
+cd DocVault
 npm install
 ```
 

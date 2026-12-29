@@ -1,0 +1,41 @@
+{
+  "name": "docvault",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source, self-hosted, privacy-first document expiry tracker powered by local AI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pranav24oct/DocVault.git"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "eslint --no-error-on-unmatched-pattern .",
+    "typecheck": "node -e \"const fs=require('fs');const has=['apps','packages'].some(d=>fs.existsSync(d)&&fs.readdirSync(d).some(x=>fs.existsSync(d+'/'+x+'/package.json')));if(!has){console.log('No workspaces yet (added in Step 1).');process.exit(0)}require('child_process').execSync('npm run typecheck --workspaces --if-present',{stdio:'inherit'})\"",
+    "test": "npm run test --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:migrate": "npm run db:migrate --workspace=apps/api --if-present",
+    "db:seed": "npm run db:seed --workspace=apps/api --if-present",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:lite": "docker compose -f docker-compose.yml -f docker-compose.lite.yml up -d"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.0",
+    "eslint": "^9.25.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.31.0"
+  }
+}

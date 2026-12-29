@@ -24,9 +24,12 @@ It runs fully **on the user's own machine** with `docker compose up`. No cloud i
 | 10 | [docs/10-conventions.md](docs/10-conventions.md) | Before writing code: style, naming, git |
 | 11 | [docs/11-local-setup.md](docs/11-local-setup.md) | To run the project |
 | 12 | [docs/12-decisions.md](docs/12-decisions.md) | Before reversing an earlier design choice |
+| 13 | [docs/13-team-plan.md](docs/13-team-plan.md) | **Always: full-stack rotation, git/PR workflow** |
 
 ## 3. Golden rules for agents
-1. **Check the roadmap first.** Work on the next unchecked item in `docs/09-roadmap.md` unless the user says otherwise. Tick items when they are done.
+1. **Check the roadmap first.** Ask the user whether they are **Pranav (`🟦 P`)** or **Nikhil (`🟩 N`)** if unclear. Work on their next unchecked task in the current step of `docs/09-roadmap.md`. Both developers rotate across frontend, backend, OCR/AI, and infra (no permanent folder lock). Tick items when done.
+1a. **Keep PRs focused.** One branch = one task/module from the roadmap. Changes to `packages/shared` (the API contract) go in a small PR reviewed by both.
+1b. **Never commit to `main` directly.** Create a branch named as in the roadmap and commit with Conventional Commits.
 2. **Docs are the source of truth.** If code and docs disagree, ask the user, then update whichever is wrong. If you change behaviour, update the related doc **in the same change**.
 3. **Privacy first.** Never add telemetry, analytics or calls to external services that are enabled by default. Cloud AI (e.g. Gemini) must be **opt-in** through `AI_PROVIDER`.
 4. **Never log or commit secrets or document contents.** Never log OCR text, document numbers or file bytes.

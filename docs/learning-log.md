@@ -37,3 +37,62 @@
 
 ### Next session
 Phase 0: initialise git, set up the npm workspace, TypeScript/ESLint config, `.env.example` and `docker-compose.yml`.
+
+---
+
+## Session 2: 2026-12-29 · Environment setup and team plan
+
+### What we did
+1. **Fixed the dev environment:** replaced Node v27 *alpha* with **Node 26 LTS**, enabled Windows **Virtual Machine Platform + WSL2** for Docker, and limited Docker to 6 GB RAM using `.wslconfig`.
+2. **Published the repo** to GitHub: `pranav24oct/DocVault`.
+3. **Divided the work between two developers** (`docs/13-team-plan.md`):
+   - 🅰️ Track A (Pranav): backend, security, infrastructure
+   - 🅱️ Track B (Nikhil): frontend, OCR service, UX
+4. Rebuilt the roadmap into **steps**, each with A and B tasks plus a **sync point**.
+5. Added `CODEOWNERS`, a PR template, issue templates and `.gitattributes`.
+
+### Why we did it this way
+- **LTS vs alpha:** libraries are tested against LTS (Long-Term Support) versions. Alpha builds can break packages in confusing ways.
+- **WSL2:** Docker containers are Linux programs. On Windows they run in a lightweight Linux VM (WSL2), which needs Virtual Machine Platform.
+- **Dividing by folder ownership** avoids merge conflicts and makes responsibility clear. This is how real teams split work (e.g. a "frontend team" and a "backend team").
+- **Contract first:** both tracks agree on the API shape (`packages/shared` + `06-api-spec.md`) before building, so the frontend can build against mock data while the backend is still in progress.
+- **Pull Requests + reviews:** every change is reviewed by the other person, which catches bugs and teaches both of you each other's part.
+- **CODEOWNERS** automatically requests the right reviewer.
+- **`.gitattributes` (`eol=lf`)** stops Windows (CRLF) and Mac/Linux (LF) line endings from showing up as fake changes in every file.
+
+### Interview talking points
+- *"How did you collaborate?"* → Feature branches, PRs with required reviews, CODEOWNERS, a protected main branch, a contract-first API, and a project board.
+- *"How did you avoid conflicts?"* → Clear folder ownership plus a shared contract package; hotspot files (lockfile, schema) were announced before being edited.
+
+### Next session
+Step 0 (Track A): npm workspaces root, TypeScript/ESLint/Prettier config, `.env.example`, `docker-compose.yml`, CI lint job.
+
+---
+
+## Session 3: 2026-12-29 · Step 0 workspace, Docker Compose & CI
+
+### What we did (branch: `chore/workspace-setup`)
+1. **npm workspaces root (`package.json`)** managing `apps/*` and `packages/*`, with shared scripts (`dev`, `build`, `lint`, `typecheck`, `test`, `format:check`, `docker:up`, `docker:lite`).
+2. **Code quality configs:** `tsconfig.base.json` (strict TypeScript), `eslint.config.mjs` (ESLint 9 flat config), `.prettierrc`, `.prettierignore`, and `.editorconfig`.
+3. **Environment & local infra:** `.env.example` (every variable documented, no real secrets), `docker-compose.yml` (PostgreSQL 16, Redis 7, MinIO + auto-bucket init, Mailpit, Ollama), and `docker-compose.lite.yml` (skips Ollama for low-RAM machines).
+4. **GitHub Actions CI (`.github/workflows/ci.yml`):** automatically runs `npm ci`, Prettier check, ESLint, and TypeScript typecheck on every push/PR to `main`.
+
+### Why we did it this way
+- **Workspaces:** lets Track A (`apps/api`) and Track B (`apps/web`) share `packages/shared` without publishing packages to npm or copying types around.
+- **Healthchecks + `minio-init`:** `minio-init` waits until MinIO is healthy and automatically creates the `docvault-documents` bucket, so nobody has to create it by hand in the UI.
+- **Lite compose override:** using a Compose `profiles: ['full-ai']` override avoids duplicating the entire `docker-compose.yml` for low-RAM users.
+- **CI from Day 1:** even before app code exists, every PR is checked for formatting, linting, and type errors automatically.
+
+### Interview talking points
+- *"How do you keep local development consistent across machines?"* → Docker Compose with pinned major versions, healthchecks, an automatic MinIO bucket init container, `.editorconfig`, `.gitattributes`, and a single `.env.example`.
+- *"How do you support contributors with weaker laptops?"* → A `docker-compose.lite.yml` override using Docker Compose profiles to turn off Ollama.
+
+### Next session
+Finish GitHub repo settings (collaborator + ruleset), merge this PR to `main`, then start **Step 1 (Track A)**: NestJS scaffold (`apps/api`), Prisma schema + first migration, and `packages/shared` contract.
+
+---
+
+## Session 3 update: Switched to full-stack rotation
+- Changed `docs/13-team-plan.md`, `docs/09-roadmap.md`, `.github/CODEOWNERS`, `AGENTS.md`, and PR/issue templates from fixed Track A (backend) / Track B (frontend) to a **full-stack rotation**.
+- Now **both Pranav (`🟦 P`) and Nikhil (`🟩 N`)** work on **both frontend and backend (plus AI/OCR, security, testing, DevOps)** inside every step, so both understand the entire codebase for interviews.
+- To avoid merge conflicts without permanent folder locks, each task is a small branch/PR reviewed by the other person.

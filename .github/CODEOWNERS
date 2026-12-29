@@ -1,0 +1,9 @@
+# CODEOWNERS: auto-requests review on PRs.
+# Both developers rotate across ALL layers (frontend, backend, OCR, infra) — see docs/13-team-plan.md.
+# Listing both ensures the other person is requested to review every PR.
+
+*                         @pranav24oct @nikhilbahekar5-arch
+
+# Shared contract & docs: always reviewed by both
+/packages/shared/         @pranav24oct @nikhilbahekar5-arch
+/docs/                    @pranav24oct @nikhilbahekar5-arch
