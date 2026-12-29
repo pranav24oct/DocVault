@@ -9,8 +9,9 @@ assignees: ""
 ## Task
 <!-- Copy the task line from docs/09-roadmap.md -->
 
-**Track:** 🅰️ A / 🅱️ B / 🤝 Shared
+**Owner:** 🟦 Pranav / 🟩 Nikhil / 🤝 Both
 **Step:** N
+**Layer:** Backend / Frontend / OCR / Infra / Docs
 **Branch:** `feat/...`
 **Requirements:** FR-xx
 

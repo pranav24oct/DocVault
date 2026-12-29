@@ -89,3 +89,10 @@ Step 0 (Track A): npm workspaces root, TypeScript/ESLint/Prettier config, `.env.
 
 ### Next session
 Finish GitHub repo settings (collaborator + ruleset), merge this PR to `main`, then start **Step 1 (Track A)**: NestJS scaffold (`apps/api`), Prisma schema + first migration, and `packages/shared` contract.
+
+---
+
+## Session 3 update: Switched to full-stack rotation
+- Changed `docs/13-team-plan.md`, `docs/09-roadmap.md`, `.github/CODEOWNERS`, `AGENTS.md`, and PR/issue templates from fixed Track A (backend) / Track B (frontend) to a **full-stack rotation**.
+- Now **both Pranav (`🟦 P`) and Nikhil (`🟩 N`)** work on **both frontend and backend (plus AI/OCR, security, testing, DevOps)** inside every step, so both understand the entire codebase for interviews.
+- To avoid merge conflicts without permanent folder locks, each task is a small branch/PR reviewed by the other person.

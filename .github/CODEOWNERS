@@ -1,21 +1,9 @@
-# CODEOWNERS: the owner is auto-requested as a reviewer on PRs that touch these paths.
-# See docs/13-team-plan.md. Replace @nikhilbahekar5-arch with your friend's GitHub username.
+# CODEOWNERS: auto-requests review on PRs.
+# Both developers rotate across ALL layers (frontend, backend, OCR, infra) — see docs/13-team-plan.md.
+# Listing both ensures the other person is requested to review every PR.
 
-# Default: both review
 *                         @pranav24oct @nikhilbahekar5-arch
 
-# Track A: Backend, Security & Infra (Pranav)
-/apps/api/                @pranav24oct
-/docker-compose*.yml      @pranav24oct
-/.env.example             @pranav24oct
-/package.json             @pranav24oct
-/.github/workflows/       @pranav24oct
-
-# Track B: Frontend, OCR & UX (Nikhil)
-/apps/web/                @nikhilbahekar5-arch
-/services/ocr/            @nikhilbahekar5-arch
-/e2e/                     @nikhilbahekar5-arch
-
-# Shared contract: needs BOTH
+# Shared contract & docs: always reviewed by both
 /packages/shared/         @pranav24oct @nikhilbahekar5-arch
 /docs/                    @pranav24oct @nikhilbahekar5-arch

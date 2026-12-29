@@ -3,9 +3,10 @@
 
 Closes #<!-- issue number -->
 
-## Track / step
-- [ ] 🅰️ Track A   - [ ] 🅱️ Track B   - [ ] 🤝 Shared
+## Developer / step / layer
+- [ ] 🟦 Pranav   - [ ] 🟩 Nikhil   - [ ] 🤝 Both
 - Step: <!-- e.g. Step 2 -->
+- Layer: <!-- e.g. Backend / Frontend / OCR / Infra / Docs -->
 - Requirements: <!-- e.g. FR-01, FR-02 -->
 
 ## Why / approach
@@ -18,8 +19,7 @@ Closes #<!-- issue number -->
 ## Screenshots (UI changes)
 
 ## Checklist
-- [ ] Only touches files my track owns (or shared files, with the other person's review)
-- [ ] `npm run lint`, `npm run typecheck` and `npm test` pass
+- [ ] `npm run format:check`, `npm run lint`, `npm run typecheck` and `npm test` pass
 - [ ] Tests added / updated
 - [ ] Docs updated if behaviour or API changed (`docs/06-api-spec.md`, etc.)
 - [ ] Roadmap box ticked in `docs/09-roadmap.md`
