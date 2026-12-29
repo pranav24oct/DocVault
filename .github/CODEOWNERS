@@ -1,8 +1,8 @@
 # CODEOWNERS: the owner is auto-requested as a reviewer on PRs that touch these paths.
-# See docs/13-team-plan.md. Replace @FRIEND_GITHUB_USERNAME with your friend's GitHub username.
+# See docs/13-team-plan.md. Replace @nikhilbahekar5-arch with your friend's GitHub username.
 
 # Default: both review
-*                         @pranav24oct @FRIEND_GITHUB_USERNAME
+*                         @pranav24oct @nikhilbahekar5-arch
 
 # Track A: Backend, Security & Infra (Pranav)
 /apps/api/                @pranav24oct
@@ -11,11 +11,11 @@
 /package.json             @pranav24oct
 /.github/workflows/       @pranav24oct
 
-# Track B: Frontend, OCR & UX (Friend)
-/apps/web/                @FRIEND_GITHUB_USERNAME
-/services/ocr/            @FRIEND_GITHUB_USERNAME
-/e2e/                     @FRIEND_GITHUB_USERNAME
+# Track B: Frontend, OCR & UX (Nikhil)
+/apps/web/                @nikhilbahekar5-arch
+/services/ocr/            @nikhilbahekar5-arch
+/e2e/                     @nikhilbahekar5-arch
 
 # Shared contract: needs BOTH
-/packages/shared/         @pranav24oct @FRIEND_GITHUB_USERNAME
-/docs/                    @pranav24oct @FRIEND_GITHUB_USERNAME
+/packages/shared/         @pranav24oct @nikhilbahekar5-arch
+/docs/                    @pranav24oct @nikhilbahekar5-arch

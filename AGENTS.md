@@ -27,7 +27,7 @@ It runs fully **on the user's own machine** with `docker compose up`. No cloud i
 | 13 | [docs/13-team-plan.md](docs/13-team-plan.md) | **Always: who owns which folders, git workflow** |
 
 ## 3. Golden rules for agents
-1. **Check the roadmap first.** Ask the user which track they are (🅰️ Track A = Pranav: backend/infra, 🅱️ Track B = Friend: frontend/OCR) if it's unclear. Work on the next unchecked item **for that track** in the current step of `docs/09-roadmap.md`. Tick items when they are done.
+1. **Check the roadmap first.** Ask the user which track they are (🅰️ Track A = Pranav: backend/infra, 🅱️ Track B = Nikhil: frontend/OCR) if it's unclear. Work on the next unchecked item **for that track** in the current step of `docs/09-roadmap.md`. Tick items when they are done.
 1a. **Respect folder ownership** (`docs/13-team-plan.md`, `.github/CODEOWNERS`). Only edit files your user's track owns. Changes to `packages/shared` (the API contract) go in a separate, small PR.
 1b. **Never commit to `main` directly.** Create a branch named as in the roadmap and commit with Conventional Commits.
 2. **Docs are the source of truth.** If code and docs disagree, ask the user, then update whichever is wrong. If you change behaviour, update the related doc **in the same change**.

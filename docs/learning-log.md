@@ -47,7 +47,7 @@ Phase 0: initialise git, set up the npm workspace, TypeScript/ESLint config, `.e
 2. **Published the repo** to GitHub: `pranav24oct/DocVault`.
 3. **Divided the work between two developers** (`docs/13-team-plan.md`):
    - 🅰️ Track A (Pranav): backend, security, infrastructure
-   - 🅱️ Track B (Friend): frontend, OCR service, UX
+   - 🅱️ Track B (Nikhil): frontend, OCR service, UX
 4. Rebuilt the roadmap into **steps**, each with A and B tasks plus a **sync point**.
 5. Added `CODEOWNERS`, a PR template, issue templates and `.gitattributes`.
 

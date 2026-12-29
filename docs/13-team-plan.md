@@ -7,7 +7,7 @@
 
 | | 🅰️ Track A: Backend, Security & Infra | 🅱️ Track B: Frontend, OCR & UX |
 |---|---|---|
-| **Owner** | **Pranav** (`@pranav24oct`) | **Friend** (`@FRIEND_GITHUB_USERNAME`) |
+| **Owner** | **Pranav** (`@pranav24oct`) | **Nikhil** (`@nikhilbahekar5-arch`) |
 | **Owns folders** | `apps/api/**`, `docker-compose*.yml`, `.env.example`, root `package.json`, `.github/workflows/**` | `apps/web/**`, `services/ocr/**`, `e2e/**` |
 | **Shared (both review)** | `packages/shared/**` (the API contract), `docs/**` | same |
 | **Main skills (for resume)** | NestJS, PostgreSQL/Prisma, AES-256 encryption, BullMQ queues, LLM integration (Ollama), Telegram/email, Docker, CI/CD | Next.js/React, Tailwind/shadcn, UX, Python FastAPI, PaddleOCR + OpenCV (computer vision), PWA, Playwright e2e |
@@ -39,7 +39,7 @@ flowchart LR
     S5 --> S6["Step 6: Polish + v1.0 release"]
 ```
 
-| Step | 🅰️ Pranav (Track A) | 🅱️ Friend (Track B) | ✅ Sync point (done when…) |
+| Step | 🅰️ Pranav (Track A) | 🅱️ Nikhil (Track B) | ✅ Sync point (done when…) |
 |---|---|---|---|
 | **0 · Foundation** | npm workspaces root, TS base config, ESLint/Prettier, `.env.example`, `docker-compose.yml`, CI lint job | Clone repo, run local setup, review docs, report any unclear parts; install recommended VS Code extensions | Both can run `docker compose up -d` and `npm install` on their machines |
 | **1 · Scaffolds + contract** | NestJS scaffold, config validation, `/health`, Prisma schema + first migration, `packages/shared` enums + schemas | Next.js scaffold, Tailwind + shadcn/ui, app layout, login/register **UI** (mocked), API client `lib/api.ts` | `npm run dev` starts both; web shows the health status from the API |
@@ -114,7 +114,7 @@ For `package-lock.json` conflicts: accept main's version, then run `npm install`
    - Block force pushes
 3. **Project board:** Projects → *New project* → Board → columns `Todo · In Progress · In Review · Done`. Create one **issue per roadmap task**, label it `track-a` / `track-b` + `step-N`, and assign the owner.
 4. **Labels:** `track-a`, `track-b`, `step-0` … `step-6`, `contract`, `bug`, `good first issue`, `docs`.
-5. Replace `@FRIEND_GITHUB_USERNAME` in `.github/CODEOWNERS` and this file.
+5. Replace `@nikhilbahekar5-arch` in `.github/CODEOWNERS` and this file.
 
 ## 6. Communication
 - **Before starting a task:** move its issue to *In Progress* and assign yourself.

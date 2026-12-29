@@ -1,6 +1,6 @@
 # 09 · Roadmap and Status
 
-> **This is the live progress tracker.** Each task has an **owner track** (🅰️ Pranav · 🅱️ Friend · 🤝 both) and a **suggested branch name**.
+> **This is the live progress tracker.** Each task has an **owner track** (🅰️ Pranav · 🅱️ Nikhil · 🤝 both) and a **suggested branch name**.
 > Rules: work on the first unchecked task **of your track** in the **current step**. Tick it (`[x]`) in the PR that completes it. The next step starts when the current step's **sync point** passes. See [13-team-plan.md](13-team-plan.md).
 
 **Current step:** Step 0: Foundation
