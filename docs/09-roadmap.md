@@ -18,8 +18,8 @@
 - [x] 🟦 P `.env.example` + `docker-compose.yml` (Postgres, Redis, MinIO, Mailpit, Ollama) · `chore/docker-compose`
 - [x] 🟦 P CI: GitHub Actions lint + typecheck job · `ci/lint-typecheck`
 - [ ] 🟦 P GitHub settings: add Nikhil as collaborator, import `protect-main.json` ruleset, create labels & project board
-- [ ] 🟩 N Accept collaborator invite, install recommended VS Code extensions
-- [ ] 🟩 N Clone, run `docs/11-local-setup.md` (`npm install`, `docker compose up -d`), fix or report unclear steps · `docs/setup-feedback`
+- [x] 🟩 N Accept collaborator invite, install recommended VS Code extensions
+- [x] 🟩 N Clone, run `docs/11-local-setup.md` (`npm install`, `docker compose up -d`), fix or report unclear steps · `docs/setup-feedback`
 - **✅ Sync point:** both run `npm install` + `docker compose up -d` successfully
 
 ## Step 1: Scaffolds + contract *(both touch BE + FE setup)*
