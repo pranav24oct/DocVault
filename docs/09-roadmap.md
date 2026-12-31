@@ -26,7 +26,7 @@
 - [ ] 🤝 `packages/shared`: enums + Zod schemas for auth, members, documents · `feat/shared-contract`
 - [ ] 🟦 P **BE:** NestJS app `apps/api` — config validation (Zod), `/api/v1/health`, Swagger · `feat/api-scaffold`
 - [ ] 🟩 N **DB:** Prisma schema (from `05-data-model.md`) + first migration · `feat/api-prisma-schema`
-- [ ] 🟩 N **FE:** Next.js app `apps/web` — Tailwind, shadcn/ui, base layout, theme · `feat/web-scaffold`
+- [x] 🟩 N **FE:** Next.js app `apps/web` — Tailwind, shadcn/ui, base layout, theme · `feat/web-scaffold`
 - [ ] 🟦 P **FE:** Typed API client `src/lib/api.ts`, TanStack Query provider, health status footer · `feat/web-api-client`
 - **✅ Sync point:** `npm run dev` starts web + api; web footer shows the live API health status
 
