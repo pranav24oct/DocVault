@@ -96,3 +96,21 @@ Finish GitHub repo settings (collaborator + ruleset), merge this PR to `main`, t
 - Changed `docs/13-team-plan.md`, `docs/09-roadmap.md`, `.github/CODEOWNERS`, `AGENTS.md`, and PR/issue templates from fixed Track A (backend) / Track B (frontend) to a **full-stack rotation**.
 - Now **both Pranav (`🟦 P`) and Nikhil (`🟩 N`)** work on **both frontend and backend (plus AI/OCR, security, testing, DevOps)** inside every step, so both understand the entire codebase for interviews.
 - To avoid merge conflicts without permanent folder locks, each task is a small branch/PR reviewed by the other person.
+
+
+---
+
+## Session 4: 2026-12-30 · Step 1 Next.js 15 web scaffold
+
+### What we did (branch: `feat/web-scaffold`, Nikhil)
+1. **Scaffolded `apps/web` with Next.js 15** (App Router, TypeScript strict mode, Tailwind CSS v4, `src/` directory).
+2. **Initialized `shadcn/ui`** (`components.json`, `src/lib/utils.ts`, `src/components/ui/button.tsx`, CSS variables in `src/app/globals.css`).
+3. **Created the base DocVault layout & home shell** (`src/app/layout.tsx`, `src/app/page.tsx`) with header, feature cards, and a footer placeholder for the API health check.
+4. **Integrated into the monorepo:** extended `tsconfig.base.json` in `apps/web/tsconfig.json` and added `typecheck` so root `npm run lint`, `npm run typecheck`, and `npm run build` work.
+
+### Why we did it this way
+- **Root npm workspace hoisting:** running `create-next-app` with `--skip-install` and installing from the repo root keeps a single `package-lock.json` and avoids duplicate dependencies.
+- **Extending `tsconfig.base.json` with `bundler` moduleResolution:** inherits strict TypeScript rules (`noUncheckedIndexedAccess`, `strict`) while matching Next.js 15's bundler resolution.
+
+### Next session
+Coordinate on `packages/shared` (`feat/shared-contract`) and wire the API health footer (`feat/web-api-client`) + Prisma schema (`feat/api-prisma-schema`).
