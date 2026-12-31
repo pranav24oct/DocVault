@@ -114,3 +114,17 @@ Finish GitHub repo settings (collaborator + ruleset), merge this PR to `main`, t
 
 ### Next session
 Coordinate on `packages/shared` (`feat/shared-contract`) and wire the API health footer (`feat/web-api-client`) + Prisma schema (`feat/api-prisma-schema`).
+
+---
+
+## Session 5: 2026-12-31 · Step 1 shared contract (`packages/shared`)
+
+### What we did (branch: `feat/shared-contract`)
+1. Created `@docvault/shared` (`packages/shared`) as an npm workspace package with strict TypeScript (`tsconfig.base.json`).
+2. Defined all shared domain enums (`DocType`, `DocStatus`, `ChannelType`, `ReminderStatus`, `ExpiryStatus`, `MemberRelation`) matching `docs/05-data-model.md` and `docs/06-api-spec.md`.
+3. Added Zod validation schemas and inferred TypeScript types for **auth** (`registerSchema`, `loginSchema`, `changePasswordSchema`, `userSchema`, `authResponseSchema`), **members** (`createMemberSchema`, `updateMemberSchema`, `memberSchema`), **documents** (`createDocumentSchema`, `updateDocumentSchema` with `expiryDate > issueDate` refinement, `listDocumentsQuerySchema`, `documentSummarySchema`, `documentResponseSchema`), and **API errors** (`apiErrorSchema`).
+4. Added Vitest unit tests in `packages/shared/src/schemas.spec.ts`.
+
+### Why we did it this way
+- **Single source of truth:** both `apps/api` (NestJS) and `apps/web` (Next.js + React Hook Form) import the exact same Zod schemas and TypeScript types from `@docvault/shared`, preventing drift between frontend forms, API validation, and OpenAPI docs.
+- **Zero extra runtime bloat:** `@docvault/shared` only depends on `zod`, keeping it fast to build and easy to import anywhere in the monorepo.

@@ -4,8 +4,8 @@
 >
 > **Rules:** Pick your next unchecked task in the **current step**, create the suggested branch, tick `[x]` in the PR that completes it. Move to the next step only after the **sync point** passes.
 
-**Current step:** Step 0: Foundation
-**Last updated:** 2026-12-29
+**Current step:** Step 1: Scaffolds + contract
+**Last updated:** 2026-12-31
 
 ---
 
@@ -23,7 +23,7 @@
 - **✅ Sync point:** both run `npm install` + `docker compose up -d` successfully
 
 ## Step 1: Scaffolds + contract *(both touch BE + FE setup)*
-- [ ] 🤝 `packages/shared`: enums + Zod schemas for auth, members, documents · `feat/shared-contract`
+- [x] 🤝 `packages/shared`: enums + Zod schemas for auth, members, documents · `feat/shared-contract`
 - [ ] 🟦 P **BE:** NestJS app `apps/api` — config validation (Zod), `/api/v1/health`, Swagger · `feat/api-scaffold`
 - [ ] 🟩 N **DB:** Prisma schema (from `05-data-model.md`) + first migration · `feat/api-prisma-schema`
 - [x] 🟩 N **FE:** Next.js app `apps/web` — Tailwind, shadcn/ui, base layout, theme · `feat/web-scaffold`
